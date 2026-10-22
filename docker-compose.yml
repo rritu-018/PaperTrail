@@ -1,0 +1,108 @@
+name: papertrail
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: papertrail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-papertrail}
+      POSTGRES_DB: papertrail
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U papertrail -d papertrail"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    ports:
+      - "5432:5432"
+
+  api:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      PAPERTRAIL_ENV: ${PAPERTRAIL_ENV:-development}
+      PAPERTRAIL_BIND: 0.0.0.0:8080
+      PAPERTRAIL_PUBLIC_ORIGIN: ${PAPERTRAIL_PUBLIC_ORIGIN:-http://localhost:3000}
+      PAPERTRAIL_SIGNING_SECRET: ${PAPERTRAIL_SIGNING_SECRET:?set PAPERTRAIL_SIGNING_SECRET in .env}
+      PAPERTRAIL_COOKIE_SECURE: ${PAPERTRAIL_COOKIE_SECURE:-false}
+      PAPERTRAIL_STORAGE_ROOT: /data/documents
+      DATABASE_URL: postgres://papertrail:${POSTGRES_PASSWORD:-papertrail}@db:5432/papertrail
+      PAPERTRAIL_PROVIDER: ${PAPERTRAIL_PROVIDER:-deterministic}
+      PAPERTRAIL_DEMO_ENABLED: ${PAPERTRAIL_DEMO_ENABLED:-true}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      PAPERTRAIL_DB_MAX_CONNECTIONS: ${PAPERTRAIL_DB_MAX_CONNECTIONS:-10}
+    volumes:
+      - files:/data/documents
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  worker:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    command: ["/usr/local/bin/worker"]
+    environment:
+      PAPERTRAIL_ENV: ${PAPERTRAIL_ENV:-development}
+      PAPERTRAIL_SIGNING_SECRET: ${PAPERTRAIL_SIGNING_SECRET:?set PAPERTRAIL_SIGNING_SECRET in .env}
+      PAPERTRAIL_STORAGE_ROOT: /data/documents
+      DATABASE_URL: postgres://papertrail:${POSTGRES_PASSWORD:-papertrail}@db:5432/papertrail
+      PAPERTRAIL_PROVIDER: ${PAPERTRAIL_PROVIDER:-deterministic}
+      PAPERTRAIL_WORKER_CONCURRENCY: ${PAPERTRAIL_WORKER_CONCURRENCY:-2}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+    volumes:
+      - files:/data/documents
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        PAPERTRAIL_API_URL: http://api:8080
+    restart: unless-stopped
+    environment:
+      PAPERTRAIL_API_URL: http://api:8080
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  # Optional: creates the fictional demo account in the compose database.
+  # Usage: docker compose --profile tools run --rm seed
+  seed:
+    build:
+      context: ./backend
+    profiles: ["tools"]
+    command: ["/usr/local/bin/seed"]
+    environment:
+      PAPERTRAIL_ENV: development
+      PAPERTRAIL_SIGNING_SECRET: ${PAPERTRAIL_SIGNING_SECRET:?set PAPERTRAIL_SIGNING_SECRET in .env}
+      PAPERTRAIL_STORAGE_ROOT: /data/documents
+      DATABASE_URL: postgres://papertrail:${POSTGRES_PASSWORD:-papertrail}@db:5432/papertrail
+      SEED_EMAIL: ${SEED_EMAIL:-demo@papertrail.local}
+      SEED_PASSWORD: ${SEED_PASSWORD:-PaperTrail-demo-2026}
+    volumes:
+      - files:/data/documents
+
+volumes:
+  pgdata:
+  files:

@@ -1,0 +1,22 @@
+# Build output
+backend/target/
+frontend/.next/
+frontend/out/
+frontend/node_modules/
+frontend/tsconfig.tsbuildinfo
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Runtime data (private uploads, exports, seeds)
+backend/data/
+data/
+
+# Logs and OS noise
+*.log
+.DS_Store

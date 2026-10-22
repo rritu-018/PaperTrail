@@ -1,0 +1,20 @@
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  // Emits .next/standalone only for the container image; keeping the default
+  // locally means `next start` keeps working.
+  output: process.env.NEXT_OUTPUT_STANDALONE === "1" ? "standalone" : undefined,
+  async rewrites() {
+    const target = process.env.PAPERTRAIL_API_URL ?? "http://127.0.0.1:8080";
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${target}/api/:path*`,
+      },
+    ];
+  },
+};
+
+export default nextConfig;
