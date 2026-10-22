@@ -55,7 +55,8 @@ async fn review_queue(
         "SELECT
             count(*) FILTER (WHERE processing_status = 'review_required'
                 AND review_status IN ('not_reviewed','in_review'))::bigint,
-            count(*) FILTER (WHERE review_status = 'in_review')::bigint,
+            count(*) FILTER (WHERE processing_status = 'review_required'
+                AND review_status = 'in_review')::bigint,
             count(*) FILTER (WHERE processing_status = 'failed')::bigint
          FROM documents WHERE workspace_id = $1",
     )

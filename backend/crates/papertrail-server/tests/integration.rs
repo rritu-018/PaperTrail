@@ -1607,6 +1607,103 @@ async fn failed_documents_cannot_be_approved_or_rejected() {
 }
 
 #[tokio::test]
+async fn review_queue_counts_only_active_review_required_items() {
+    let app = TestApp::new().await;
+    let suffix = Uuid::new_v4().simple().to_string();
+    let user = app
+        .signup(
+            &format!("review-queue-{suffix}@example.com"),
+            "Review Queue User",
+            "Review Queue Workspace",
+        )
+        .await;
+
+    let pending_id = app
+        .insert_document(
+            user.workspace_id,
+            user.user_id,
+            "pending.pdf",
+            "Pending Vendor",
+            "not_reviewed",
+        )
+        .await;
+    let active_in_review_id = app
+        .insert_document(
+            user.workspace_id,
+            user.user_id,
+            "active-in-review.pdf",
+            "Active Review Vendor",
+            "in_review",
+        )
+        .await;
+    let stale_in_review_id = app
+        .insert_document(
+            user.workspace_id,
+            user.user_id,
+            "stale-in-review.pdf",
+            "Stale Review Vendor",
+            "in_review",
+        )
+        .await;
+    let failed_id = app
+        .insert_document(
+            user.workspace_id,
+            user.user_id,
+            "failed.pdf",
+            "Failed Vendor",
+            "not_reviewed",
+        )
+        .await;
+
+    sqlx::query(
+        "UPDATE documents
+         SET processing_status = CASE
+             WHEN id = $1 THEN 'review_required'
+             WHEN id = $2 THEN 'review_required'
+             WHEN id = $3 THEN 'completed'
+             WHEN id = $4 THEN 'failed'
+             ELSE processing_status
+         END
+         WHERE id IN ($1, $2, $3, $4)",
+    )
+    .bind(pending_id)
+    .bind(active_in_review_id)
+    .bind(stale_in_review_id)
+    .bind(failed_id)
+    .execute(&app.state.pool)
+    .await
+    .unwrap();
+
+    let request = app.json_request(
+        Method::GET,
+        "/api/v1/review",
+        Some(&user.cookie),
+        None,
+        None,
+    );
+    let (status, _, body) = app.send(request).await;
+    assert_eq!(status, StatusCode::OK, "{}", body_text(&body));
+    let queue: Value = serde_json::from_slice(&body).unwrap();
+
+    assert_eq!(
+        queue["total"], 2,
+        "only review-required items are in the queue"
+    );
+    assert_eq!(
+        queue["pending"], 2,
+        "pending counts active not_reviewed + in_review"
+    );
+    assert_eq!(
+        queue["in_review"], 1,
+        "in_review excludes stale rows outside review_required"
+    );
+    assert_eq!(
+        queue["failed"], 1,
+        "failed count remains visible for workspace triage"
+    );
+}
+
+#[tokio::test]
 async fn password_reset_tokens_are_single_use_and_revoke_sessions() {
     let app = TestApp::new().await;
     let suffix = Uuid::new_v4().simple().to_string();
