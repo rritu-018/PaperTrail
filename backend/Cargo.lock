@@ -1246,7 +1246,7 @@ dependencies = [
  "hmac",
  "http-body-util",
  "papertrail-core",
- "rand 0.8.8",
+ "rand 0.10.3",
  "regex",
  "reqwest",
  "rust_decimal",
