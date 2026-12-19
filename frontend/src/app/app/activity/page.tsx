@@ -200,7 +200,7 @@ function ActivityRow({ event, isLast }: { event: AuditEvent; isLast: boolean }) 
   const detail = detailLine(event);
 
   return (
-    <li className="relative flex gap-3 pb-5 last:pb-0">
+    <li className="group relative flex gap-3 rounded-lg pb-5 transition-colors last:pb-0 hover:bg-paper-deep/20">
       {!isLast ? <span className="absolute left-[13px] top-8 h-full w-px bg-line" aria-hidden /> : null}
       <span className="relative z-10 mt-0.5 flex size-[27px] shrink-0 items-center justify-center rounded-full border border-line bg-paper text-muted [&_svg]:size-3">
         {actionIcon(event.action)}

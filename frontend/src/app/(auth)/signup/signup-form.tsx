@@ -6,13 +6,14 @@ import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
-import { ArrowRight, Building2, Check, Eye, EyeOff, Mail, UserRound } from "lucide-react";
+import { ArrowLeft, Building2, Check, Eye, EyeOff, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { api, ApiError, errorMessage } from "@/lib/api/client";
 import type { MeResponse } from "@/lib/api/types";
 import { Button } from "@/components/ui/button";
 import { FieldError, FieldHint, Input, Label } from "@/components/ui/input";
 import { Alert } from "@/components/ui/primitives";
+import { cn } from "@/lib/utils";
 
 const schema = z
   .object({
@@ -20,7 +21,8 @@ const schema = z
       .string()
       .trim()
       .min(2, "Use at least 2 characters.")
-      .max(120, "Keep your name under 120 characters."),
+      .max(120, "Keep your name under 120 characters.")
+      .optional(),
     email: z.string().trim().min(1, "Enter your email address.").email("Enter a valid email address."),
     workspace_name: z
       .string()
@@ -76,7 +78,7 @@ export function SignupForm() {
     setFormError(null);
     try {
       await api.post<MeResponse>("/api/v1/auth/signup", {
-        display_name: values.display_name.trim(),
+        display_name: values.display_name?.trim(),
         email: values.email.trim(),
         workspace_name: values.workspace_name?.trim() || undefined,
         password: values.password,
@@ -89,7 +91,12 @@ export function SignupForm() {
     } catch (error) {
       if (error instanceof ApiError) {
         for (const [field, message] of Object.entries(error.fieldErrors)) {
-          if (field === "email" || field === "password" || field === "display_name" || field === "workspace_name") {
+          if (
+            field === "email" ||
+            field === "password" ||
+            field === "display_name" ||
+            field === "workspace_name"
+          ) {
             setError(field, { message });
           }
         }
@@ -99,12 +106,13 @@ export function SignupForm() {
   }
 
   return (
-    <div className="animate-fade-up">
+    <div className="page-enter">
       <div className="mb-7">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
-          <Building2 className="size-3 text-pine" /> New workspace
+          <Building2 className="size-3 text-amber" />
+          New workspace
         </span>
-        <h1 className="mt-5 font-display text-[2.1rem] font-semibold leading-[1.08] text-ink">
+        <h1 className="mt-5 font-display text-[2.1rem] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
           Start with a clean desk.
         </h1>
         <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted">
@@ -114,42 +122,38 @@ export function SignupForm() {
       </div>
 
       {formError ? (
-        <Alert tone="danger" className="mb-5" title="Could not create the workspace">
-          {formError}
-        </Alert>
+        <div className="animate-fade-in mb-5">
+          <Alert tone="danger" title="Could not create the workspace">
+            {formError}
+          </Alert>
+        </div>
       ) : null}
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
         <div>
           <Label htmlFor="display_name">Your name</Label>
-          <div className="relative">
-            <UserRound className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted/70" />
-            <Input
-              id="display_name"
-              autoComplete="name"
-              placeholder="Avery Chen"
-              className="pl-9"
-              aria-invalid={Boolean(errors.display_name)}
-              {...register("display_name")}
-            />
-          </div>
+          <Input
+            id="display_name"
+            autoComplete="name"
+            placeholder="Avery Chen"
+            className="mt-1.5"
+            aria-invalid={Boolean(errors.display_name)}
+            {...register("display_name")}
+          />
           {errors.display_name ? <FieldError>{errors.display_name.message}</FieldError> : null}
         </div>
 
         <div>
           <Label htmlFor="email">Work email</Label>
-          <div className="relative">
-            <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted/70" />
-            <Input
-              id="email"
-              type="email"
-              autoComplete="email"
-              placeholder="you@company.com"
-              className="pl-9"
-              aria-invalid={Boolean(errors.email)}
-              {...register("email")}
-            />
-          </div>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@company.com"
+            className="mt-1.5"
+            aria-invalid={Boolean(errors.email)}
+            {...register("email")}
+          />
           {errors.email ? <FieldError>{errors.email.message}</FieldError> : null}
         </div>
 
@@ -157,37 +161,36 @@ export function SignupForm() {
           <Label htmlFor="workspace_name">
             Workspace name <span className="font-normal text-muted">(optional)</span>
           </Label>
-          <div className="relative">
-            <Building2 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted/70" />
-            <Input
-              id="workspace_name"
-              autoComplete="organization"
-              placeholder="Harbor & Pine Studio"
-              className="pl-9"
-              aria-invalid={Boolean(errors.workspace_name)}
-              {...register("workspace_name")}
-            />
-          </div>
-          <FieldHint>Defaults to “Your name&apos;s workspace”.</FieldHint>
+          <Input
+            id="workspace_name"
+            autoComplete="organization"
+            placeholder="Harbor &amp; Pine Studio"
+            className="mt-1.5"
+            aria-invalid={Boolean(errors.workspace_name)}
+            {...register("workspace_name")}
+          />
+          <FieldHint className="mt-1.5 text-[10px] text-muted/70">
+            Defaults to &quot;Your name&apos;s workspace&quot;.
+          </FieldHint>
           {errors.workspace_name ? <FieldError>{errors.workspace_name.message}</FieldError> : null}
         </div>
 
         <div>
           <Label htmlFor="password">Password</Label>
-          <div className="relative">
+          <div className="relative mt-1.5">
             <Input
               id="password"
               type={showPassword ? "text" : "password"}
               autoComplete="new-password"
               placeholder="At least 10 characters"
-              className="pr-10"
+              className="pr-11"
               aria-invalid={Boolean(errors.password)}
               {...register("password")}
             />
             <button
               type="button"
               onClick={() => setShowPassword((visible) => !visible)}
-              className="focus-ring absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-muted hover:text-ink"
+              className="focus-ring absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-muted transition-colors hover:text-ink"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
@@ -199,9 +202,14 @@ export function SignupForm() {
               return (
                 <span
                   key={requirement.label}
-                  className={`inline-flex items-center gap-1 text-[10.5px] ${met ? "text-success" : "text-muted"}`}
+                  className={cn(
+                    "inline-flex items-center gap-1 text-[10.5px] transition-colors duration-200",
+                    met ? "text-success" : "text-muted",
+                  )}
                 >
-                  <Check className={`size-3 ${met ? "opacity-100" : "opacity-30"}`} />
+                  <Check
+                    className={cn("size-3 transition-opacity", met ? "opacity-100" : "opacity-30")}
+                  />
                   {requirement.label}
                 </span>
               );
@@ -217,14 +225,21 @@ export function SignupForm() {
             type={showPassword ? "text" : "password"}
             autoComplete="new-password"
             placeholder="Repeat password"
+            className="mt-1.5"
             aria-invalid={Boolean(errors.confirm)}
             {...register("confirm")}
           />
           {errors.confirm ? <FieldError>{errors.confirm.message}</FieldError> : null}
         </div>
 
-        <Button type="submit" className="w-full" size="lg" loading={isSubmitting}>
-          Create workspace <ArrowRight />
+        <Button
+          type="submit"
+          className={cn("w-full active:scale-[0.99]", isSubmitting && "cursor-wait")}
+          size="lg"
+          loading={isSubmitting}
+        >
+          <Sparkles className="size-4" />
+          Create workspace
         </Button>
       </form>
 
@@ -246,8 +261,10 @@ export function SignupForm() {
         <span className="h-px flex-1 bg-line" />
       </div>
 
-      <Button asChild variant="secondary" className="w-full">
-        <Link href="/login">Sign in to an existing workspace</Link>
+      <Button asChild variant="secondary" className="w-full active:scale-[0.99]">
+        <Link href="/login" className="flex items-center justify-center gap-1.5">
+          <ArrowLeft className="size-3.5" /> Sign in to an existing workspace
+        </Link>
       </Button>
     </div>
   );

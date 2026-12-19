@@ -9,16 +9,16 @@ export function SiteHeader({ signedIn = false }: { signedIn?: boolean }) {
       <div className="mx-auto flex h-16 w-full max-w-[1180px] items-center justify-between px-5 sm:px-8">
         <Logo showTag />
         <nav className="hidden items-center gap-7 text-[13px] font-medium text-ink-soft md:flex" aria-label="Main">
-          <Link href="/#product" className="transition-colors hover:text-ink">
+          <Link href="/#product" className="nav-link transition-colors hover:text-ink">
             Product
           </Link>
-          <Link href="/#workflow" className="transition-colors hover:text-ink">
+          <Link href="/#workflow" className="nav-link transition-colors hover:text-ink">
             Workflow
           </Link>
-          <Link href="/#limits" className="transition-colors hover:text-ink">
+          <Link href="/#limits" className="nav-link transition-colors hover:text-ink">
             Scope &amp; limits
           </Link>
-          <Link href="/privacy" className="transition-colors hover:text-ink">
+          <Link href="/privacy" className="nav-link transition-colors hover:text-ink">
             Privacy
           </Link>
         </nav>
@@ -78,7 +78,7 @@ const footerGroups = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-[#f2eee3]">
+    <footer className="border-t border-line bg-[#f7f4ec]">
       <div className="mx-auto grid w-full max-w-[1180px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_2fr]">
         <div>
           <Logo />

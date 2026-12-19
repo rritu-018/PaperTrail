@@ -29,10 +29,10 @@ export function Tooltip({
         <TooltipPrimitive.Content
           side={side}
           sideOffset={6}
-          className="z-50 max-w-64 rounded-md bg-forest px-2.5 py-1.5 text-[11.5px] leading-snug text-[#f3eee1] shadow-lift"
+          className="z-50 max-w-64 rounded-md bg-[#efeadd] px-2.5 py-1.5 text-[11.5px] leading-snug text-[#f3eee1] shadow-lift"
         >
           {content}
-          <TooltipPrimitive.Arrow className="fill-forest" />
+          <TooltipPrimitive.Arrow className="fill-[#6c7a72]" />
         </TooltipPrimitive.Content>
       </TooltipPrimitive.Portal>
     </TooltipPrimitive.Root>

@@ -182,7 +182,7 @@ export default async function DashboardPage() {
                         ? "bg-gold"
                         : status.status === "failed" || status.status === "rejected"
                           ? "bg-danger"
-                          : "bg-[#8fa091]";
+                          : "bg-[#6c7a72]";
                   return (
                     <div key={status.status}>
                       <div className="mb-1.5 flex items-center justify-between text-[11.5px]">
@@ -350,7 +350,8 @@ function QuickAction({
   return (
     <Link
       href={href}
-      className="group flex items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:shadow-soft"
+      data-spotlight
+      className="group spotlight spotlight-shadow flex items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-all hover:-translate-y-0.5 hover:border-line-strong"
     >
       <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-line bg-paper text-pine [&_svg]:size-4">
         {icon}

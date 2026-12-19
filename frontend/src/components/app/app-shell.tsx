@@ -81,6 +81,7 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <SessionProvider session={session}>
@@ -93,7 +94,7 @@ export function AppShell({
           <div className="fixed inset-0 z-50 lg:hidden">
             <button
               type="button"
-              className="absolute inset-0 bg-[#101d17]/50 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#000000]/50 backdrop-blur-sm"
               onClick={() => setMobileOpen(false)}
               aria-label="Close navigation"
             />
@@ -101,7 +102,7 @@ export function AppShell({
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="absolute right-3 top-3 rounded p-2 text-[#a9b6aa] hover:bg-white/10 hover:text-white"
+                className="absolute right-3 top-3 rounded p-2 text-[#6c7a72] hover:bg-white/10 hover:text-white"
                 aria-label="Close menu"
               >
                 <X className="size-4" />
@@ -115,7 +116,9 @@ export function AppShell({
           <Topbar counts={counts} onOpenMenu={() => setMobileOpen(true)} />
           <main className="mx-auto w-full max-w-[1480px] px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8">
             <DemoBanner />
-            {children}
+            <div key={pathname} className="page-enter">
+              {children}
+            </div>
           </main>
         </div>
       </div>
@@ -141,7 +144,7 @@ function SidebarContent({
       </div>
 
       <nav className="scrollbar-thin mt-5 flex-1 overflow-y-auto px-3 pb-4" aria-label="Workspace">
-        <p className="px-2 pb-2 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#7f8f82]">
+        <p className="px-2 pb-2 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#6c7a72]">
           Workspace
         </p>
         <ul className="space-y-0.5">
@@ -155,16 +158,16 @@ function SidebarContent({
                   onClick={onNavigate}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "group flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors",
+                    "group side-link flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors",
                     active
-                      ? "bg-white/10 text-[#fbf6e9] shadow-[0_1px_0_rgba(255,255,255,0.06)_inset]"
-                      : "text-[#a9b6aa] hover:bg-white/[0.055] hover:text-[#eee8d9]",
+                      ? "bg-white/10 text-[#1b2a24] shadow-[0_1px_0_rgba(255,255,255,0.06)_inset]"
+                      : "text-[#6c7a72] hover:bg-white/[0.055] hover:text-[#eee8d9]",
                   )}
                 >
-                  <item.icon className={cn("size-4", active ? "text-[#e4c48d]" : "text-[#8fa091]")} />
+                  <item.icon className={cn("size-4", active ? "text-[#c99a4b]" : "text-[#6c7a72]")} />
                   <span className="flex-1">{item.label}</span>
                   {count > 0 ? (
-                    <span className="rounded-full bg-[#c99a4b]/20 px-1.5 py-0.5 text-[9px] font-semibold text-[#e7c98f]">
+                    <span className="rounded-full bg-[#c99a4b]/20 px-1.5 py-0.5 text-[9px] font-semibold text-[#c99a4b]">
                       {count}
                     </span>
                   ) : null}
@@ -174,7 +177,7 @@ function SidebarContent({
           })}
         </ul>
 
-        <p className="mt-6 px-2 pb-2 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#7f8f82]">
+        <p className="mt-6 px-2 pb-2 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#6c7a72]">
           Manage
         </p>
         <ul className="space-y-0.5">
@@ -187,13 +190,13 @@ function SidebarContent({
                   onClick={onNavigate}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors",
+                    "side-link flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors",
                     active
-                      ? "bg-white/10 text-[#fbf6e9]"
-                      : "text-[#a9b6aa] hover:bg-white/[0.055] hover:text-[#eee8d9]",
+                      ? "bg-white/10 text-[#1b2a24]"
+                      : "text-[#6c7a72] hover:bg-white/[0.055] hover:text-[#eee8d9]",
                   )}
                 >
-                  <item.icon className={cn("size-4", active ? "text-[#e4c48d]" : "text-[#8fa091]")} />
+                  <item.icon className={cn("size-4", active ? "text-[#c99a4b]" : "text-[#6c7a72]")} />
                   {item.label}
                 </Link>
               </li>
@@ -205,8 +208,8 @@ function SidebarContent({
       <div className="border-t border-white/10 p-3">
         <div className="rounded-lg bg-white/[0.035] p-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="size-3.5 text-[#cba76b]" />
-            <p className="text-[10.5px] font-medium text-[#ded7c7]">Review-first by design</p>
+            <Sparkles className="size-3.5 text-[#c99a4b]" />
+            <p className="text-[10.5px] font-medium text-[#1b2a24]">Review-first by design</p>
           </div>
           <p className="mt-1.5 text-[9.5px] leading-relaxed text-[#8b9a8d]">
             Critical mismatches cannot be approved without a written override.
@@ -214,7 +217,7 @@ function SidebarContent({
           <Link
             href="/privacy#security"
             onClick={onNavigate}
-            className="mt-2.5 inline-flex items-center gap-1 text-[9.5px] text-[#c8b07a] hover:text-[#e3c98f]"
+            className="mt-2.5 inline-flex items-center gap-1 text-[9.5px] text-[#c99a4b] hover:text-[#c99a4b]"
           >
             Security model <ArrowUpRight className="size-2.5" />
           </Link>
@@ -279,18 +282,18 @@ function WorkspaceSwitcher() {
             className="focus-ring flex w-full items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.045] px-2.5 py-2 text-left transition-colors hover:bg-white/[0.075]"
             disabled={switching}
           >
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-[#c99a4b]/15 text-[10px] font-semibold text-[#e3c58b]">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-[#c99a4b]/15 text-[10px] font-semibold text-[#c99a4b]">
               {initials(active?.workspace_name ?? "Workspace")}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[11.5px] font-medium text-[#f1ebdc]">
+              <span className="block truncate text-[11.5px] font-medium text-[#1b2a24]">
                 {active?.workspace_name ?? "No workspace"}
               </span>
-              <span className="block text-[9px] uppercase tracking-[0.1em] text-[#879789]">
+              <span className="block text-[9px] uppercase tracking-[0.1em] text-[#6c7a72]">
                 {active?.role ?? "member"} {active?.is_demo ? "· demo" : ""}
               </span>
             </span>
-            <ChevronsUpDown className="size-3 shrink-0 text-[#8fa091]" />
+            <ChevronsUpDown className="size-3 shrink-0 text-[#6c7a72]" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent side="bottom" align="start" className="w-[232px]">
@@ -458,17 +461,17 @@ function DemoBanner() {
   if (!active?.is_demo) return null;
 
   return (
-    <div className="mb-5 flex flex-col gap-2 rounded-lg border border-[#dcc59d] bg-[#f7eddb] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mb-5 flex flex-col gap-2 rounded-lg border border-[#b96a2f]/30 bg-[#f7ecce] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-2.5">
         <Activity className="mt-0.5 size-3.5 shrink-0 text-amber" />
-        <p className="text-[11.5px] leading-relaxed text-[#6f5627]">
+        <p className="text-[11.5px] leading-relaxed text-[#b96a2f]">
           <span className="font-semibold">Demo workspace.</span> Every document, vendor and amount
           here is fictional and generated for this visit.
         </p>
       </div>
       <Link
         href="/signup"
-        className="shrink-0 text-[11px] font-medium text-[#7a4a1f] underline decoration-[#c49a5d] underline-offset-2 hover:text-[#5c3816]"
+        className="shrink-0 text-[11px] font-medium text-[#b96a2f] underline decoration-[#b96a2f] underline-offset-2 hover:text-[#a8741a]"
       >
         Create your own workspace
       </Link>

@@ -324,7 +324,7 @@ export function DocumentWorkspace({ detail }: { detail: DocumentDetail }) {
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(380px,0.9fr)] xl:items-start">
         <div className="space-y-4 xl:sticky xl:top-20">
-          <div className="overflow-hidden rounded-xl border border-line bg-[#e9e3d6] shadow-soft">
+          <div className="overflow-hidden rounded-xl border border-line bg-[#fffdf8] shadow-soft">
             <div className="flex items-center justify-between border-b border-line/80 bg-surface px-3 py-2">
               <div className="flex items-center gap-2 text-[10.5px] text-muted">
                 <FileText className="size-3.5" />
@@ -643,7 +643,7 @@ function FieldRow({
             {fieldLabel(field.field_key)}
           </p>
           {field.human_modified ? (
-            <span className="rounded-full bg-[#f3e7d5] px-1.5 py-px text-[8.5px] font-medium text-[#8a5725]">
+            <span className="rounded-full bg-[#f7ecce] px-1.5 py-px text-[8.5px] font-medium text-[#b96a2f]">
               human edit
             </span>
           ) : null}

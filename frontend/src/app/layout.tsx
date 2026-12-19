@@ -4,6 +4,8 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/fraunces";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/feedback";
+import { CursorGlow } from "@/components/motion/cursor-glow";
+import { RevealObserver } from "@/components/motion/reveal-observer";
 
 export const metadata: Metadata = {
   title: {
@@ -30,14 +32,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         <TooltipProvider>
+          <CursorGlow />
+          <RevealObserver />
           {children}
           <Toaster
             position="bottom-right"
             toastOptions={{
               style: {
                 background: "#fffdf8",
-                border: "1px solid #e2dccd",
-                color: "#1b2a24",
+                 border: "1px solid #e2dccd",
+                 color: "#1b2a24",
                 borderRadius: "10px",
                 boxShadow: "0 24px 50px -28px rgba(27,42,36,0.35)",
                 fontSize: "13px",

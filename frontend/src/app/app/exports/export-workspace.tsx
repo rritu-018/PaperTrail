@@ -269,7 +269,10 @@ export function ExportWorkspace({ exports }: { exports: ExportRecord[] }) {
                 const ready = record.status === "completed";
                 const busy = record.status === "queued" || record.status === "processing";
                 return (
-                  <li key={record.id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                  <li
+                    key={record.id}
+                    className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-surface-muted/70 sm:flex-row sm:items-center sm:justify-between"
+                  >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <ExportStatus status={record.status} />
@@ -355,7 +358,7 @@ function SummaryCard({
     bad: "text-danger",
   };
   return (
-    <div className="rounded-xl border border-line bg-surface p-4">
+    <div data-spotlight className="spotlight spotlight-shadow rounded-xl border border-line bg-surface p-4">
       <div className="flex items-center justify-between">
         <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">{label}</p>
         <span className={`[&_svg]:size-4 ${tones[tone]}`}>{icon}</span>

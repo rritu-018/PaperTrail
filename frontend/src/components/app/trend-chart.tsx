@@ -31,7 +31,7 @@ export function TrendChart({ data }: { data: TrendPoint[] }) {
               <stop offset="100%" stopColor="#c99a4b" stopOpacity={0.01} />
             </linearGradient>
           </defs>
-          <CartesianGrid vertical={false} stroke="#e2dccd" strokeDasharray="3 5" />
+          <CartesianGrid vertical={false}             stroke="#e2dccd" strokeDasharray="3 5" />
           <XAxis
             dataKey="date"
             tickFormatter={formatDay}

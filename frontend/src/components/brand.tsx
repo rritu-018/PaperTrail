@@ -5,7 +5,7 @@ export function LogoMark({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "relative inline-flex size-8 items-center justify-center rounded-[9px] bg-forest text-[#f4eddc] shadow-[0_1px_0_rgba(255,255,255,0.16)_inset]",
+        "relative inline-flex size-8 items-center justify-center rounded-[9px] bg-[#efeadd] text-[#f4eddc] shadow-[0_1px_0_rgba(255,255,255,0.16)_inset]",
         className,
       )}
       aria-hidden
@@ -37,7 +37,7 @@ export function Logo({
       <span
         className={cn(
           "font-display text-[20px] font-semibold leading-none tracking-[-0.035em]",
-          tone === "light" ? "text-[#f6f0e2]" : "text-ink",
+          tone === "light" ? "text-[#f4eddc]" : "text-ink",
         )}
       >
         PaperTrail
@@ -47,7 +47,7 @@ export function Logo({
           className={cn(
             "ml-1 hidden rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] sm:inline",
             tone === "light"
-              ? "border-white/20 text-[#d8d0bf]"
+              ? "border-white/20 text-[#394a42]"
               : "border-line-strong text-muted",
           )}
         >

@@ -74,7 +74,10 @@ export function Stat({
     bad: "text-danger",
   };
   return (
-    <div className="relative overflow-hidden rounded-xl border border-line bg-surface p-4 shadow-[0_1px_0_rgba(255,255,255,0.7)_inset]">
+    <div
+      data-spotlight
+      className="spotlight spotlight-shadow relative overflow-hidden rounded-xl border border-line bg-surface p-4"
+    >
       <div className="flex items-start justify-between gap-3">
         <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">{label}</p>
         {icon ? <span className="text-muted/50 [&_svg]:size-4">{icon}</span> : null}

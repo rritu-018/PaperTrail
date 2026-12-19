@@ -124,7 +124,10 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
 
       {data && data.items.length > 0 ? (
         <>
-          <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_0_rgba(255,255,255,0.7)_inset]">
+          <div
+            data-spotlight
+            className="spotlight spotlight-shadow overflow-hidden rounded-xl border border-line bg-surface"
+          >
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1040px] border-collapse text-left">
                 <thead>
@@ -142,7 +145,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
                 </thead>
                 <tbody className="divide-y divide-line/80">
                   {data.items.map((document) => (
-                    <tr key={document.id} className="group transition-colors hover:bg-paper-deep/25">
+                    <tr key={document.id} className="group transition-colors hover:bg-[#fffdf8]/30">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2.5">
                           <FileTypeIcon />
@@ -215,7 +218,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
                       <td className="px-3 py-3">
                         <Link
                           href={`/app/documents/${document.id}`}
-                          className="focus-ring inline-flex size-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-paper-deep hover:text-ink"
+                          className="focus-ring inline-flex size-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-[#fffdf8] hover:text-ink"
                           aria-label={`Open ${document.filename}`}
                         >
                           <ChevronRight className="size-3.5" />
@@ -307,7 +310,7 @@ function Pagination({
           key={target}
           href={href(target)}
           className={`focus-ring inline-flex size-7 items-center justify-center rounded-md text-[11px] ${
-            target === page ? "bg-forest font-medium text-[#f6f0e2]" : "text-muted hover:bg-paper-deep"
+            target === page ? "bg-[#efeadd] font-medium text-[#394a42]" : "text-muted hover:bg-[#fffdf8]"
           }`}
           aria-current={target === page ? "page" : undefined}
         >

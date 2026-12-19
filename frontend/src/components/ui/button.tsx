@@ -10,9 +10,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-forest text-[#f9f5ea] shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_8px_20px_-12px_rgba(22,40,31,0.65)] hover:bg-forest-soft",
+          "btn-shine bg-forest text-[#f9f5ea] shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_8px_20px_-12px_rgba(22,40,31,0.65)] hover:bg-forest-soft hover:shadow-[0_1px_0_rgba(255,255,255,0.16)_inset,0_12px_26px_-12px_rgba(22,40,31,0.7)]",
         secondary:
-          "border border-line-strong bg-surface text-ink shadow-[0_1px_0_rgba(255,255,255,0.8)_inset] hover:border-ink/25 hover:bg-surface-muted",
+          "border border-line-strong bg-surface text-ink shadow-[0_1px_0_rgba(255,255,255,0.8)_inset] hover:border-ink/25 hover:bg-surface-muted hover:shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_10px_22px_-16px_rgba(27,42,36,0.45)]",
         subtle: "bg-paper-deep/70 text-ink hover:bg-paper-deep",
         ghost: "text-ink-soft hover:bg-paper-deep/70 hover:text-ink",
         outline: "border border-line-strong bg-transparent text-ink hover:border-ink/30 hover:bg-surface",

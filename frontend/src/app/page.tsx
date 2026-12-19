@@ -148,10 +148,18 @@ export default function HomePage() {
       <main>
         <section className="grain relative overflow-hidden">
           <div className="absolute inset-x-0 top-0 h-[520px] hairline-grid opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+          <div
+            aria-hidden
+            className="hero-aurora pointer-events-none absolute -left-32 top-[-140px] size-[520px] rounded-full bg-[radial-gradient(circle,rgba(47,97,72,0.18),transparent_65%)] blur-3xl"
+          />
+          <div
+            aria-hidden
+            className="hero-aurora pointer-events-none absolute right-[-120px] top-[120px] size-[420px] rounded-full bg-[radial-gradient(circle,rgba(201,154,75,0.2),transparent_65%)] blur-3xl [animation-delay:-8s]"
+          />
           <div className="relative mx-auto grid w-full max-w-[1180px] gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.02fr_1.08fr] lg:items-center lg:gap-10 lg:pb-28 lg:pt-20">
             <div className="animate-fade-up">
               <Badge variant="outline" className="gap-2 border-line-strong bg-surface/70 py-1 pl-1.5 pr-3 text-ink-soft">
-                <span className="flex size-5 items-center justify-center rounded-full bg-forest text-[#f2ebda]">
+                <span className="flex size-5 items-center justify-center rounded-full bg-forest text-[#1b2a24]">
                   <Sparkles className="size-2.5" />
                 </span>
                 Review-first document intake
@@ -164,7 +172,7 @@ export default function HomePage() {
                   <span className="relative z-10 text-pine italic">trail.</span>
                   <svg
                     viewBox="0 0 200 16"
-                    className="absolute -bottom-2 left-0 h-3 w-full text-gold/50"
+                    className="draw-line absolute -bottom-2 left-0 h-3 w-full text-gold/50"
                     preserveAspectRatio="none"
                     aria-hidden
                   >
@@ -202,19 +210,25 @@ export default function HomePage() {
             </div>
 
             <div className="animate-fade-up [animation-delay:120ms]">
-              <ProductPreview />
+              <div data-spotlight className="spotlight-tilt">
+                <ProductPreview />
+              </div>
             </div>
           </div>
 
-          <div className="relative border-y border-line bg-[#f2eee3]/70">
+          <div className="relative border-y border-line bg-[#f7f4ec]/70">
             <div className="mx-auto grid w-full max-w-[1180px] grid-cols-2 divide-x divide-line/70 px-5 sm:px-8 lg:grid-cols-4">
               {[
                 ["Storage", "Private, signed access"],
                 ["Extraction", "OCR + explainable rules"],
                 ["Review", "Human corrections held"],
                 ["Exports", "CSV, injection-safe"],
-              ].map(([label, value]) => (
-                <div key={label} className="px-5 py-5 first:pl-0 last:pr-0 sm:px-7">
+              ].map(([label, value], index) => (
+                <div
+                  key={label}
+                  data-reveal
+                  className={`reveal-d${index + 1} px-5 py-5 first:pl-0 last:pr-0 sm:px-7`}
+                >
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">{label}</p>
                   <p className="mt-1 text-[13px] font-medium text-ink">{value}</p>
                 </div>
@@ -225,7 +239,7 @@ export default function HomePage() {
 
         <section id="product" className="scroll-mt-24 border-b border-line">
           <div className="mx-auto grid w-full max-w-[1180px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20 lg:py-28">
-            <div>
+            <div data-reveal>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber">The product</p>
               <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.05] text-ink">
                 A review desk,
@@ -256,7 +270,9 @@ export default function HomePage() {
                 return (
                   <div
                     key={item.title}
-                    className={cnCard(index)}
+                    data-spotlight
+                    data-reveal
+                    className={`reveal-d${(index % 4) + 1} ${cnCard(index)}`}
                   >
                     <span className="flex size-9 items-center justify-center rounded-lg border border-line bg-paper text-pine">
                       <Icon className="size-4" />
@@ -270,40 +286,41 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="workflow" className="scroll-mt-24 bg-forest text-[#eee8d9]">
+        <section id="workflow" className="scroll-mt-24 bg-[#efeadd] text-[#394a42]">
           <div className="mx-auto w-full max-w-[1180px] px-5 py-20 sm:px-8 lg:py-28">
-            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end" data-reveal>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d7b579]">The workflow</p>
-                <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.05] text-[#f7f1e3]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#c99a4b]">The workflow</p>
+                <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.05] text-[#1b2a24]">
                   From upload to
                   <br />
                   a defensible export.
                 </h2>
               </div>
-              <p className="max-w-lg text-[14px] leading-[1.8] text-[#b9c4b9] lg:justify-self-end">
+              <p className="max-w-lg text-[14px] leading-[1.8] text-[#394a42] lg:justify-self-end">
                 Each step has a durable record. Jobs survive restarts, extraction runs keep their
                 provider and attempt number, and a rejected document stays rejected with its reason.
               </p>
             </div>
 
             <div className="mt-12 grid gap-0 overflow-hidden rounded-xl border border-white/12 lg:grid-cols-5">
-              {workflow.map((item) => {
+              {workflow.map((item, index) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.step}
-                    className="group relative border-b border-white/10 px-5 py-6 last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0"
+                    data-reveal
+                    className={`group reveal-d${index + 1} relative border-b border-white/10 px-5 py-6 transition-colors duration-300 hover:bg-white/[0.04] last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] tracking-[0.14em] text-[#8d9e8f]">{item.step}</span>
-                      <Icon className="size-4 text-[#c7b27e]" />
+                      <span className="font-mono text-[10px] tracking-[0.14em] text-[#6c7a72]">{item.step}</span>
+                      <Icon className="size-4 text-[#c99a4b]" />
                     </div>
-                    <h3 className="mt-7 font-display text-[17px] font-medium leading-snug text-[#f2ecdd]">
+                    <h3 className="mt-7 font-display text-[17px] font-medium leading-snug text-[#1b2a24]">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-[11.5px] leading-[1.7] text-[#a7b4a8]">{item.body}</p>
-                    <p className="mt-5 border-t border-white/10 pt-3 text-[9.5px] uppercase tracking-[0.12em] text-[#8fa091]">
+                    <p className="mt-2.5 text-[11.5px] leading-[1.7] text-[#394a42]">{item.body}</p>
+                    <p className="mt-5 border-t border-white/10 pt-3 text-[9.5px] uppercase tracking-[0.12em] text-[#6c7a72]">
                       {item.note}
                     </p>
                   </div>
@@ -316,10 +333,14 @@ export default function HomePage() {
                 ["Deterministic fallback", "No key? The rules extractor still runs, labelled heuristic."],
                 ["Bounded retries", "Three attempts with backoff; no infinite OCR loops."],
                 ["Reasoned overrides", "Owners and admins only, minimum 10-character reason."],
-              ].map(([title, body]) => (
-                <div key={title} className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3.5">
-                  <p className="text-[11.5px] font-medium text-[#e7dfcd]">{title}</p>
-                  <p className="mt-1 text-[10.5px] leading-relaxed text-[#93a294]">{body}</p>
+              ].map(([title, body], index) => (
+                <div
+                  key={title}
+                  data-reveal
+                  className={`reveal-d${index + 1} rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3.5`}
+                >
+                  <p className="text-[11.5px] font-medium text-[#1b2a24]">{title}</p>
+                  <p className="mt-1 text-[10.5px] leading-relaxed text-[#394a42]">{body}</p>
                 </div>
               ))}
             </div>
@@ -328,7 +349,7 @@ export default function HomePage() {
 
         <section className="border-b border-line">
           <div className="mx-auto w-full max-w-[1180px] px-5 py-20 sm:px-8 lg:py-28">
-            <div className="max-w-2xl">
+            <div className="max-w-2xl" data-reveal>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber">
                 Built for the awkward parts
               </p>
@@ -339,10 +360,15 @@ export default function HomePage() {
               </h2>
             </div>
             <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-              {features.map((feature) => {
+              {features.map((feature, index) => {
                 const Icon = feature.icon;
                 return (
-                  <div key={feature.title} className="bg-surface p-6 transition-colors hover:bg-surface-muted">
+                  <div
+                    key={feature.title}
+                    data-spotlight
+                    data-reveal
+                    className={`spotlight reveal-d${(index % 3) + 1} bg-surface p-6 transition-colors hover:bg-surface-muted`}
+                  >
                     <Icon className="size-4 text-pine" />
                     <h3 className="mt-5 text-[13.5px] font-semibold text-ink">{feature.title}</h3>
                     <p className="mt-2 text-[12.5px] leading-[1.7] text-muted">{feature.body}</p>
@@ -353,9 +379,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="limits" className="scroll-mt-24 border-b border-line bg-[#f3efe4]">
+        <section id="limits" className="scroll-mt-24 border-b border-line bg-[#f7f4ec]">
           <div className="mx-auto grid w-full max-w-[1180px] gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-24">
-            <div>
+            <div data-reveal>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber">Scope &amp; limits</p>
               <h2 className="mt-4 font-display text-[clamp(2rem,3.4vw,2.8rem)] font-semibold leading-[1.06] text-ink">
                 What this build
@@ -378,7 +404,7 @@ export default function HomePage() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-line bg-surface p-5">
+              <div data-spotlight data-reveal className="spotlight spotlight-shadow reveal-d1 rounded-xl border border-line bg-surface p-5">
                 <div className="flex items-center gap-2">
                   <FileCheck2 className="size-4 text-pine" />
                   <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-ink">In this build</h3>
@@ -392,7 +418,7 @@ export default function HomePage() {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-xl border border-line bg-[#efe9db] p-5">
+              <div data-spotlight data-reveal className="spotlight spotlight-shadow reveal-d2 rounded-xl border border-line bg-[#fffdf8] p-5">
                 <div className="flex items-center gap-2">
                   <CircleSlash2 className="size-4 text-amber" />
                   <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-ink">Not claimed</h3>
@@ -412,7 +438,10 @@ export default function HomePage() {
 
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 hairline-grid opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-          <div className="relative mx-auto flex w-full max-w-[1180px] flex-col items-center px-5 py-20 text-center sm:px-8 lg:py-28">
+          <div
+            data-reveal
+            className="relative mx-auto flex w-full max-w-[1180px] flex-col items-center px-5 py-20 text-center sm:px-8 lg:py-28"
+          >
             <span className="flex size-11 items-center justify-center rounded-xl border border-line bg-surface text-pine shadow-soft">
               <ShieldCheck className="size-5" />
             </span>
@@ -444,7 +473,7 @@ export default function HomePage() {
 
 function cnCard(index: number) {
   return [
-    "rounded-xl border border-line p-5 shadow-[0_1px_0_rgba(255,255,255,0.7)_inset] transition-transform duration-300 hover:-translate-y-0.5",
-    index % 3 === 0 ? "bg-surface" : index % 3 === 1 ? "bg-[#f1ece1]" : "bg-surface",
+    "spotlight spotlight-shadow rounded-xl border border-line p-5 transition-transform duration-300 hover:-translate-y-0.5",
+    index % 3 === 0 ? "bg-surface" : index % 3 === 1 ? "bg-[#fbf8f2]" : "bg-surface",
   ].join(" ");
 }
