@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -6,6 +7,10 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
   },
+  turbopack: {
+    root: path.join(__dirname, "."),
+  },
+  allowedDevOrigins: ["127.0.0.1"],
   // Emits .next/standalone only for the container image; keeping the default
   // locally means `next start` keeps working.
   output: process.env.NEXT_OUTPUT_STANDALONE === "1" ? "standalone" : undefined,
