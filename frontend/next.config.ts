@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    agentUpgrade: "security",
+  },
   // Emits .next/standalone only for the container image; keeping the default
   // locally means `next start` keeps working.
   output: process.env.NEXT_OUTPUT_STANDALONE === "1" ? "standalone" : undefined,
