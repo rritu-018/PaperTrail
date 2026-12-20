@@ -90,7 +90,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
       </aside>
 
       <main className="flex min-h-screen flex-col">
-        <div className="flex items-center justify-between border-b border-line px-5 py-4 lg:hidden">
+        <div className="flex items-center justify-between border-b border-line py-4 pl-5 pr-16 lg:hidden">
           <Logo href="/" />
           <Link href="/" className="text-[11px] uppercase tracking-[0.14em] text-muted">
             Back

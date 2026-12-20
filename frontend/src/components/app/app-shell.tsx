@@ -377,7 +377,7 @@ function Topbar({ onOpenMenu }: { counts: QueueCounts; onOpenMenu: () => void })
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur-md">
-      <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="flex h-16 items-center justify-between gap-3 pl-4 pr-16 sm:pl-6 sm:pr-16 lg:pl-8 lg:pr-16">
         <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"

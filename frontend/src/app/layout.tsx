@@ -6,6 +6,7 @@ import "./globals.css";
 import { TooltipProvider } from "@/components/ui/feedback";
 import { CursorGlow } from "@/components/motion/cursor-glow";
 import { RevealObserver } from "@/components/motion/reveal-observer";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export const metadata: Metadata = {
   title: {
@@ -29,11 +30,19 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(t===null&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
         <TooltipProvider>
           <CursorGlow />
           <RevealObserver />
+          <ThemeToggle className="fixed top-4 right-4 z-50 inline-flex items-center justify-center rounded-full border border-line bg-surface px-3 py-2 text-ink shadow-soft transition hover:bg-surface-muted" />
           {children}
           <Toaster
             position="bottom-right"

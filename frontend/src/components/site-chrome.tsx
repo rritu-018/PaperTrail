@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 export function SiteHeader({ signedIn = false }: { signedIn?: boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-[1180px] items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-[1180px] items-center justify-between pl-5 pr-16 sm:pl-8 sm:pr-16">
         <Logo showTag />
         <nav className="hidden items-center gap-7 text-[13px] font-medium text-ink-soft md:flex" aria-label="Main">
           <Link href="/#product" className="nav-link transition-colors hover:text-ink">

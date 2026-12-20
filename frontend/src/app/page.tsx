@@ -159,7 +159,7 @@ export default function HomePage() {
           <div className="relative mx-auto grid w-full max-w-[1180px] gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.02fr_1.08fr] lg:items-center lg:gap-10 lg:pb-28 lg:pt-20">
             <div className="animate-fade-up">
               <Badge variant="outline" className="gap-2 border-line-strong bg-surface/70 py-1 pl-1.5 pr-3 text-ink-soft">
-                <span className="flex size-5 items-center justify-center rounded-full bg-forest text-[#1b2a24]">
+                <span className="flex size-5 items-center justify-center rounded-full bg-forest text-[#f2ebda]">
                   <Sparkles className="size-2.5" />
                 </span>
                 Review-first document intake
