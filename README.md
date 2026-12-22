@@ -67,12 +67,15 @@ The screenshots use the seeded fictional demo workspace; no customer data is sho
 
 ```
 Browser
-  │  same-origin /api/* (Next.js rewrite)
+  ├── UI routes ──► Next.js (App Router, server components, client actions)
+  └── /api/* ─────► Rust API (Vercel rewrite; local Next.js rewrite)
+                         │
+                         └────────────────────────► PostgreSQL
+
+Next.js server components
+  │  runtime service binding to API; forwards pt_session / pt_workspace cookies
   ▼
-Next.js (App Router, server components, client actions)
-  │  forwards pt_session / pt_workspace cookies
-  ▼
-Rust API (Axum) ────────────────► PostgreSQL
+Rust API (Axum)
   │  auth, workspace scoping          users, workspaces, documents,
   │  uploads, review, exports          fields, validations, jobs, audit
   │
@@ -146,7 +149,7 @@ cargo run --bin seed
 
 # 5. Web (separate terminal)
 cd frontend
-cp .env.example .env.local      # PAPERTRAIL_API_URL=http://127.0.0.1:8080
+cp .env.example .env.local      # API_URL and API_PROXY_URL point to the Rust API
 npm install
 npm run dev                     # http://localhost:3000
 ```
@@ -156,8 +159,10 @@ Without `OPENAI_API_KEY`, extraction uses the deterministic rules provider and t
 ### Environment
 
 - Backend: see [`backend/.env.example`](backend/.env.example). The only required value is `DATABASE_URL`. Production additionally requires `PAPERTRAIL_SIGNING_SECRET` (32+ chars) and secure cookies.
-- Frontend: see [`frontend/.env.example`](frontend/.env.example). `PAPERTRAIL_API_URL` is the server-side proxy target.
+- Frontend: see [`frontend/.env.example`](frontend/.env.example). `PAPERTRAIL_API_URL` is the server-side API target (provided by the Vercel service binding at runtime); `PAPERTRAIL_API_PROXY_URL` is used only by the local Next.js rewrite.
 - Compose: see [`.env.example`](.env.example).
+
+`vercel.json` routes public `/api/*` requests to the backend and all other paths to the frontend. The frontend's server components use a runtime binding to call the backend. The separate Rust worker and shared local-filesystem storage are not configured for Vercel by this routing setup.
 
 ---
 

@@ -15,7 +15,9 @@ const nextConfig: NextConfig = {
   // locally means `next start` keeps working.
   output: process.env.NEXT_OUTPUT_STANDALONE === "1" ? "standalone" : undefined,
   async rewrites() {
-    const target = process.env.PAPERTRAIL_API_URL ?? "http://127.0.0.1:8080";
+    if (process.env.VERCEL === "1") return [];
+
+    const target = process.env.PAPERTRAIL_API_PROXY_URL ?? "http://127.0.0.1:8080";
     return [
       {
         source: "/api/:path*",

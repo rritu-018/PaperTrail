@@ -71,7 +71,7 @@ services:
     build:
       context: ./frontend
       args:
-        PAPERTRAIL_API_URL: http://api:8080
+        PAPERTRAIL_API_PROXY_URL: http://api:8080
     restart: unless-stopped
     environment:
       PAPERTRAIL_API_URL: http://api:8080
