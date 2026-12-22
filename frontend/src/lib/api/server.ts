@@ -5,8 +5,6 @@ import { redirect } from "next/navigation";
 import { ApiError } from "./client";
 import type { MeResponse } from "./types";
 
-export const API_BASE = process.env.PAPERTRAIL_API_URL ?? "http://127.0.0.1:8080";
-
 export class ServiceUnavailableError extends Error {
   constructor(message = "The PaperTrail API is not reachable.") {
     super(message);
@@ -23,7 +21,8 @@ export async function serverApi<T>(path: string, init: RequestInit = {}): Promis
 
   let response: Response;
   try {
-    response = await fetch(`${API_BASE}${path}`, {
+    const apiBase = process.env.PAPERTRAIL_API_URL ?? "http://127.0.0.1:8080";
+    response = await fetch(`${apiBase}${path}`, {
       ...init,
       headers: {
         Accept: "application/json",
