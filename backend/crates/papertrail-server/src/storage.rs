@@ -33,6 +33,44 @@ pub struct LocalStorage {
     root: PathBuf,
 }
 
+/// Vercel Blob adapter. Objects are private; reads and deletes use the stored
+/// blob URL while writes use the configured read/write token.
+pub struct VercelBlobStorage {
+    token: String,
+    http: reqwest::Client,
+}
+
+impl VercelBlobStorage {
+    pub fn new(token: String, http: reqwest::Client) -> Self { Self { token, http } }
+    fn url_for(&self, key: &str) -> Result<String> {
+        if key.is_empty() || key.len() > 160 || key.split('/').any(|c| c.is_empty() || c == "." || c == ".." || c.contains('\\')) { bail!("invalid storage key"); }
+        Ok(format!("https://blob.vercel-storage.com/{}", key.split('/').map(|s| urlencoding::encode(s).to_string()).collect::<Vec<_>>().join("/")))
+    }
+}
+
+#[async_trait]
+impl Storage for VercelBlobStorage {
+    async fn put(&self, key: &str, mime_type: &str, bytes: &[u8]) -> Result<()> {
+        let response = self.http.put(self.url_for(key)?).bearer_auth(&self.token)
+            .header("x-api-version", "7").header("x-content-type", mime_type)
+            .header("x-add-random-suffix", "0").body(bytes.to_vec()).send().await?;
+        if !response.status().is_success() { bail!("Vercel Blob upload failed: {}", response.status()); }
+        Ok(())
+    }
+    async fn get(&self, key: &str) -> Result<Vec<u8>> {
+        let response = self.http.get(self.url_for(key)?).bearer_auth(&self.token).send().await?;
+        if !response.status().is_success() { bail!("Vercel Blob read failed: {}", response.status()); }
+        Ok(response.bytes().await?.to_vec())
+    }
+    async fn delete(&self, key: &str) -> Result<()> {
+        let response = self.http.delete("https://blob.vercel-storage.com").bearer_auth(&self.token)
+            .json(&serde_json::json!({"urls": [self.url_for(key)?]})).send().await?;
+        if !response.status().is_success() { bail!("Vercel Blob delete failed: {}", response.status()); }
+        Ok(())
+    }
+    fn backend_name(&self) -> &'static str { "vercel-blob" }
+}
+
 impl LocalStorage {
     pub async fn new(root: PathBuf) -> Result<Self> {
         tokio::fs::create_dir_all(root.join("objects"))

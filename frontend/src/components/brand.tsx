@@ -47,7 +47,7 @@ export function Logo({
           className={cn(
             "ml-1 hidden rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] sm:inline",
             tone === "light"
-              ? "border-white/20 text-[#394a42]"
+              ? "border-white/20 text-ink-soft"
               : "border-line-strong text-muted",
           )}
         >

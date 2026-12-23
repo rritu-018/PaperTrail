@@ -56,8 +56,8 @@ export function CursorGlow() {
       element.style.setProperty("--mx", `${px}px`);
       element.style.setProperty("--my", `${py}px`);
       element.style.setProperty("--spot", "1");
-      element.style.setProperty("--sx", `${nx * -22}px`);
-      element.style.setProperty("--sy", `${ny * -22}px`);
+      element.style.setProperty("--sx", `${nx * -30}px`);
+      element.style.setProperty("--sy", `${ny * -30}px`);
       element.style.setProperty("--nx", nx.toFixed(3));
       element.style.setProperty("--ny", ny.toFixed(3));
     };

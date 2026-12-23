@@ -78,7 +78,7 @@ const footerGroups = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-[#f7f4ec]">
+    <footer className="border-t border-line bg-paper">
       <div className="mx-auto grid w-full max-w-[1180px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_2fr]">
         <div>
           <Logo />

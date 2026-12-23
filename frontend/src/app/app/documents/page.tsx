@@ -145,7 +145,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
                 </thead>
                 <tbody className="divide-y divide-line/80">
                   {data.items.map((document) => (
-                    <tr key={document.id} className="group transition-colors hover:bg-[#fffdf8]/30">
+                    <tr key={document.id} className="group transition-colors hover:bg-surface/30">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2.5">
                           <FileTypeIcon />
@@ -218,7 +218,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
                       <td className="px-3 py-3">
                         <Link
                           href={`/app/documents/${document.id}`}
-                          className="focus-ring inline-flex size-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-[#fffdf8] hover:text-ink"
+                          className="focus-ring inline-flex size-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-ink"
                           aria-label={`Open ${document.filename}`}
                         >
                           <ChevronRight className="size-3.5" />
@@ -310,7 +310,7 @@ function Pagination({
           key={target}
           href={href(target)}
           className={`focus-ring inline-flex size-7 items-center justify-center rounded-md text-[11px] ${
-            target === page ? "bg-[#efeadd] font-medium text-[#394a42]" : "text-muted hover:bg-[#fffdf8]"
+            target === page ? "bg-paper-deep font-medium text-ink-soft" : "text-muted hover:bg-surface"
           }`}
           aria-current={target === page ? "page" : undefined}
         >

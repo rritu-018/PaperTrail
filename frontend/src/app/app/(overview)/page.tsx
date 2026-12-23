@@ -6,7 +6,10 @@ import {
   CheckCircle2,
   Clock3,
   CopyCheck,
+  Download,
   FileStack,
+  FileText,
+  ListChecks,
   Plus,
   ScanLine,
   Timer,
@@ -51,13 +54,15 @@ export default async function DashboardPage() {
     metrics.avg_processing_ms && metrics.avg_processing_ms > 0
       ? `${(metrics.avg_processing_ms / 1000).toFixed(1)}s`
       : "—";
+  const openItems = metrics.pending_review + metrics.failed_processing;
+  const needsAttention = metrics.pending_review + metrics.pending_duplicates + metrics.failed_processing;
 
   return (
     <div className="space-y-6">
       <PageHeader
         eyebrow={
           <>
-            <span className="size-1.5 rounded-full bg-pine" /> Live workspace
+            <span className="size-1.5 animate-pulse-soft rounded-full bg-pine" /> Live workspace
           </>
         }
         title="Review desk"
@@ -93,6 +98,35 @@ export default async function DashboardPage() {
         />
       ) : (
         <>
+          {needsAttention > 0 ? (
+            <div className="relative flex flex-col gap-3 overflow-hidden rounded-xl border border-warning/25 bg-gradient-to-r from-warning-soft/80 via-surface to-surface px-4 py-3.5 shadow-soft sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3 sm:items-center">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-warning/25 bg-warning-soft text-warning">
+                  <ListChecks className="size-4" />
+                </span>
+                <div>
+                  <p className="text-[12.5px] font-semibold text-ink">
+                    {needsAttention} item{needsAttention === 1 ? "" : "s"} need attention
+                  </p>
+                  <p className="mt-0.5 text-[11.5px] text-muted">
+                    {metrics.pending_review} awaiting review · {metrics.pending_duplicates} duplicate
+                    {metrics.pending_duplicates === 1 ? "" : "s"} open · {metrics.failed_processing} failed
+                  </p>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-2 pl-12 sm:pl-0">
+                <Button asChild variant="secondary" size="sm">
+                  <Link href="/app/duplicates">Duplicates</Link>
+                </Button>
+                <Button asChild size="sm">
+                  <Link href="/app/review">
+                    Open review <ArrowRight />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          ) : null}
+
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <Stat
               label="Awaiting review"
@@ -140,10 +174,11 @@ export default async function DashboardPage() {
                     Uploaded versus approved documents, last {days} days
                   </p>
                 </div>
-                <div className="flex items-center gap-3 text-[10.5px] text-muted">
+                <div className="flex items-center gap-2 rounded-full border border-line bg-paper-deep/40 px-2.5 py-1 text-[10.5px] text-muted">
                   <span className="flex items-center gap-1.5">
                     <span className="size-1.5 rounded-full bg-pine" /> Uploaded
                   </span>
+                  <span className="h-3 w-px bg-line" />
                   <span className="flex items-center gap-1.5">
                     <span className="size-1.5 rounded-full bg-gold" /> Approved
                   </span>
@@ -173,40 +208,74 @@ export default async function DashboardPage() {
                 <Badge variant="outline">{totalStatusCount} total</Badge>
               </CardHeader>
               <CardContent className="space-y-4">
-                {status_distribution.map((status) => {
-                  const width = totalStatusCount ? (status.count / totalStatusCount) * 100 : 0;
-                  const tone =
-                    status.status === "approved"
-                      ? "bg-pine"
-                      : status.status === "review_required" || status.status === "in_review"
-                        ? "bg-gold"
-                        : status.status === "failed" || status.status === "rejected"
-                          ? "bg-danger"
-                          : "bg-[#6c7a72]";
-                  return (
-                    <div key={status.status}>
-                      <div className="mb-1.5 flex items-center justify-between text-[11.5px]">
-                        <span className="text-ink-soft">{status.label}</span>
-                        <span className="numeric text-muted">
-                          {status.count} · {percent(status.count, totalStatusCount)}%
+                <div
+                  className="flex h-2.5 w-full overflow-hidden rounded-full bg-paper-deep shadow-[inset_0_1px_2px_rgb(27_42_36/0.08)]"
+                  role="img"
+                  aria-label="Document status distribution"
+                >
+                  {status_distribution.map((status) => {
+                    const width = totalStatusCount ? (status.count / totalStatusCount) * 100 : 0;
+                    const tone =
+                      status.status === "approved"
+                        ? "bg-pine"
+                        : status.status === "review_required" || status.status === "in_review"
+                          ? "bg-gold"
+                          : status.status === "failed" || status.status === "rejected"
+                            ? "bg-danger"
+                            : "bg-muted";
+                    if (width <= 0) return null;
+                    return (
+                      <span
+                        key={status.status}
+                        title={`${status.label}: ${status.count}`}
+                        className={`h-full ${tone} border-r border-surface/60 last:border-r-0`}
+                        style={{ width: `${width}%` }}
+                      />
+                    );
+                  })}
+                </div>
+                <div className="space-y-1">
+                  {status_distribution.map((status) => {
+                    const tone =
+                      status.status === "approved"
+                        ? "bg-pine"
+                        : status.status === "review_required" || status.status === "in_review"
+                          ? "bg-gold"
+                          : status.status === "failed" || status.status === "rejected"
+                            ? "bg-danger"
+                            : "bg-muted";
+                    return (
+                      <div
+                        key={status.status}
+                        className="-mx-1.5 flex items-center gap-2 rounded-lg px-1.5 py-1.5 text-[11.5px] transition-colors hover:bg-paper-deep/40"
+                      >
+                        <span className={`size-2 shrink-0 rounded-full ${tone}`} />
+                        <span className="flex-1 text-ink-soft">{status.label}</span>
+                        <span className="numeric font-semibold text-ink">{status.count}</span>
+                        <span className="numeric w-9 text-right text-[10.5px] text-muted">
+                          {percent(status.count, totalStatusCount)}%
                         </span>
                       </div>
-                      <div className="h-1.5 overflow-hidden rounded-full bg-paper-deep">
-                        <div className={`h-full rounded-full ${tone}`} style={{ width: `${width}%` }} />
-                      </div>
-                    </div>
-                  );
-                })}
-                <div className="mt-5 rounded-lg border border-line bg-paper-deep/40 p-3">
+                    );
+                  })}
+                </div>
+                <div
+                  className={
+                    openItems > 0
+                      ? "rounded-lg border border-warning/25 bg-warning-soft/50 p-3"
+                      : "rounded-lg border border-line bg-paper-deep/40 p-3"
+                  }
+                >
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] text-muted">Decision pressure</span>
-                    <span className="text-[11px] font-medium text-ink-soft">
-                      {metrics.pending_review + metrics.failed_processing} open item
-                      {metrics.pending_review + metrics.failed_processing === 1 ? "" : "s"}
+                    <span className="text-[11px] font-semibold text-ink-soft">
+                      {openItems > 0 ? `${openItems} open item${openItems === 1 ? "" : "s"}` : "All clear"}
                     </span>
                   </div>
                   <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted">
-                    Review items and failed runs are the two queues that need a human.
+                    {openItems > 0
+                      ? "Review items and failed runs are the two queues that need a human."
+                      : "Nothing is waiting on a person right now."}
                   </p>
                 </div>
               </CardContent>
@@ -243,12 +312,17 @@ export default async function DashboardPage() {
                     {recent_documents.slice(0, 6).map((document) => (
                       <tr key={document.id} className="group transition-colors hover:bg-paper-deep/30">
                         <td className="px-5 py-3">
-                          <Link href={`/app/documents/${document.id}`} className="block min-w-0">
-                            <span className="block max-w-[240px] truncate text-[12px] font-medium text-ink group-hover:text-pine">
-                              {document.vendor_name ?? document.filename}
+                          <Link href={`/app/documents/${document.id}`} className="flex min-w-0 items-center gap-3">
+                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-line bg-paper text-muted transition-colors group-hover:border-pine/30 group-hover:bg-success-soft group-hover:text-pine">
+                              <FileText className="size-3.5" />
                             </span>
-                            <span className="mt-0.5 block max-w-[240px] truncate text-[10.5px] text-muted">
-                              {document.document_number ?? document.filename}
+                            <span className="min-w-0">
+                              <span className="block max-w-[240px] truncate text-[12px] font-medium text-ink group-hover:text-pine">
+                                {document.vendor_name ?? document.filename}
+                              </span>
+                              <span className="mt-0.5 block max-w-[240px] truncate text-[10.5px] text-muted">
+                                {document.document_number ?? document.filename}
+                              </span>
                             </span>
                           </Link>
                         </td>
@@ -312,7 +386,7 @@ export default async function DashboardPage() {
             </Card>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             <QuickAction
               href="/app/review"
               icon={<Clock3 />}
@@ -326,6 +400,12 @@ export default async function DashboardPage() {
               title="Resolve duplicate candidates"
               description="Compare the two records and confirm, dismiss or defer."
               count={metrics.pending_duplicates}
+            />
+            <QuickAction
+              href="/app/exports"
+              icon={<Download />}
+              title="Export approved data"
+              description="Build a CSV from the rows currently in this workspace."
             />
           </div>
         </>
@@ -345,29 +425,31 @@ function QuickAction({
   icon: React.ReactNode;
   title: string;
   description: string;
-  count: number;
+  count?: number;
 }) {
   return (
     <Link
       href={href}
       data-spotlight
-      className="group spotlight spotlight-shadow flex items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-all hover:-translate-y-0.5 hover:border-line-strong"
+      className="group spotlight spotlight-shadow relative flex items-center gap-4 overflow-hidden rounded-xl border border-line bg-surface p-4 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-line bg-paper text-pine [&_svg]:size-4">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-line bg-paper text-pine transition-colors group-hover:border-pine/30 group-hover:bg-success-soft [&_svg]:size-4">
         {icon}
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
-          <span className="text-[12.5px] font-medium text-ink">{title}</span>
-          {count > 0 ? (
+          <span className="text-[12.5px] font-semibold text-ink">{title}</span>
+          {count !== undefined && count > 0 ? (
             <span className="rounded-full bg-amber-soft px-1.5 py-0.5 text-[9.5px] font-semibold text-amber">
               {count}
             </span>
           ) : null}
         </span>
-        <span className="mt-0.5 block text-[10.5px] text-muted">{description}</span>
+        <span className="mt-0.5 block text-[10.5px] leading-relaxed text-muted">{description}</span>
       </span>
-      <ArrowRight className="size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-pine" />
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-muted transition-all duration-200 group-hover:border-pine group-hover:bg-pine group-hover:text-white">
+        <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+      </span>
     </Link>
   );
 }

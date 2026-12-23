@@ -227,7 +227,7 @@ export function SettingsForm({ settings }: { settings: WorkspaceSettings }) {
                   value={threshold}
                   onChange={(event) => setThreshold(Number(event.target.value))}
                   disabled={!canManage}
-                  className="mt-2 w-full accent-[#2f6148]"
+                  className="mt-2 w-full accent-pine"
                 />
                 <FieldHint>
                   Extracted values below this confidence are flagged for review. Confidence is a
@@ -338,7 +338,7 @@ export function SettingsForm({ settings }: { settings: WorkspaceSettings }) {
                   value={minScore}
                   onChange={(event) => setMinScore(Number(event.target.value))}
                   disabled={!canManage || !duplicatesEnabled}
-                  className="mt-2 w-full accent-[#2f6148]"
+                  className="mt-2 w-full accent-pine"
                 />
                 <FieldHint>
                   Pairs scoring at or above this value appear on the duplicates desk. A lower score

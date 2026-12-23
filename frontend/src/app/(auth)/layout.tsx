@@ -23,28 +23,28 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
 
   return (
     <div className="grid min-h-screen bg-paper lg:grid-cols-[1.05fr_1fr]">
-      <aside className="grain relative hidden overflow-hidden bg-[#efeadd] px-10 py-9 text-[#394a42] lg:flex lg:flex-col">
+      <aside className="grain relative hidden overflow-hidden bg-paper-deep px-10 py-9 text-ink-soft lg:flex lg:flex-col">
         <div className="absolute inset-0 hairline-grid opacity-[0.07]" />
         <div className="relative flex items-center justify-between">
-          <Logo href="/" tone="light" />
+          <Logo href="/" />
           <Link
             href="/"
-            className="text-[11px] uppercase tracking-[0.16em] text-[#6c7a72] transition-colors hover:text-[#1b2a24]"
+            className="text-[11px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink"
           >
             Back to site
           </Link>
         </div>
 
         <div className="relative my-auto max-w-[470px] py-14" data-reveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c99a4b]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
             The review desk
           </p>
-          <h1 className="mt-5 font-display text-[clamp(2.2rem,3.2vw,3.1rem)] font-medium leading-[1.06] text-[#1b2a24]">
+          <h1 className="mt-5 font-display text-[clamp(2.2rem,3.2vw,3.1rem)] font-medium leading-[1.06] text-ink">
             Clear the queue.
             <br />
             Keep the evidence.
           </h1>
-          <p className="mt-5 text-[14px] leading-[1.8] text-[#394a42]">
+          <p className="mt-5 text-[14px] leading-[1.8] text-ink-soft">
             PaperTrail is for the invoices that don&apos;t fit neatly in a spreadsheet: the
             mismatched total, the duplicate upload, the field a person had to fix.
           </p>
@@ -52,30 +52,31 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           <div className="mt-9 space-y-4">
             {notes.map((note) => (
               <div key={note} className="flex items-start gap-3">
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06]">
-                  <Check className="size-2.5 text-[#c99a4b]" strokeWidth={3} />
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-line bg-surface/70">
+                  <Check className="size-2.5 text-gold" strokeWidth={3} />
                 </span>
-                <p className="text-[12.5px] leading-relaxed text-[#394a42]">{note}</p>
+                <p className="text-[12.5px] leading-relaxed text-ink-soft">{note}</p>
               </div>
             ))}
           </div>
 
           <div
-            className="spotlight-shadow relative mt-10 rounded-xl border border-white/12 bg-white/[0.035] p-4"
+            data-spotlight
+            className="spotlight spotlight-shadow relative mt-10 rounded-xl border border-line bg-surface/70 p-4"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase tracking-[0.16em] text-[#6c7a72]">Sample approval</span>
-              <span className="rounded-full border border-[#2f6f50]/25 bg-[#2f6f50]/10 px-2 py-0.5 text-[9px] text-[#2f6f50]">
+              <span className="text-[10px] uppercase tracking-[0.16em] text-muted">Sample approval</span>
+              <span className="rounded-full border border-success/25 bg-success/10 px-2 py-0.5 text-[9px] text-success">
                 Recorded
               </span>
             </div>
             <div className="mt-3 flex items-center gap-3">
-              <span className="flex size-8 items-center justify-center rounded-full bg-[#c99a4b]/15 font-display text-[12px] font-semibold text-[#c99a4b]">
+              <span className="flex size-8 items-center justify-center rounded-full bg-gold/15 font-display text-[12px] font-semibold text-gold">
                 AC
               </span>
               <div>
-                <p className="text-[11.5px] text-[#1b2a24]">Avery Chen approved INV-77120</p>
-                <p className="mt-0.5 text-[10px] text-[#6c7a72]">
+                <p className="text-[11.5px] text-ink">Avery Chen approved INV-77120</p>
+                <p className="mt-0.5 text-[10px] text-muted">
                   Critical total mismatch · override reason attached
                 </p>
               </div>
@@ -83,7 +84,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           </div>
         </div>
 
-        <div className="relative flex items-center gap-2 text-[10.5px] text-[#6c7a72]">
+        <div className="relative flex items-center gap-2 text-[10.5px] text-muted">
           <ShieldCheck className="size-3.5" />
           Private storage · server-side access checks · demo data is fictional
         </div>

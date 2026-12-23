@@ -111,7 +111,7 @@ export function DuplicatesDesk({ candidates }: { candidates: DuplicateCandidate[
             onClick={() => setFilter(tab.value)}
             className={`focus-ring rounded-lg px-3 py-1.5 text-[11.5px] font-medium transition-colors ${
               filter === tab.value
-                ? "bg-[#efeadd] text-[#394a42] shadow-sm"
+                ? "bg-paper-deep text-ink-soft shadow-sm"
                 : "text-muted hover:bg-paper-deep hover:text-ink"
             }`}
           >

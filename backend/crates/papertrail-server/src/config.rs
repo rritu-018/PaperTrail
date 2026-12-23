@@ -30,6 +30,8 @@ pub struct Config {
     pub public_origin: String,
     pub extra_origins: Vec<String>,
     pub storage_root: PathBuf,
+    pub storage_backend: String,
+    pub vercel_blob_token: Option<String>,
     pub signing_secret: Vec<u8>,
     pub session_ttl_hours: i64,
     pub cookie_secure: bool,
@@ -142,6 +144,14 @@ impl Config {
         let storage_root = PathBuf::from(
             env::var("PAPERTRAIL_STORAGE_ROOT").unwrap_or_else(|_| "./data/documents".into()),
         );
+        let storage_backend = env::var("PAPERTRAIL_STORAGE_BACKEND").unwrap_or_else(|_| "local".into());
+        if storage_backend != "local" && storage_backend != "vercel-blob" {
+            bail!("PAPERTRAIL_STORAGE_BACKEND must be local or vercel-blob");
+        }
+        let vercel_blob_token = env::var("BLOB_READ_WRITE_TOKEN").ok().filter(|v| !v.trim().is_empty());
+        if storage_backend == "vercel-blob" && vercel_blob_token.is_none() {
+            bail!("BLOB_READ_WRITE_TOKEN is required when PAPERTRAIL_STORAGE_BACKEND=vercel-blob");
+        }
 
         Ok(Self {
             env: env.clone(),
@@ -155,6 +165,8 @@ impl Config {
             public_origin,
             extra_origins,
             storage_root,
+            storage_backend,
+            vercel_blob_token,
             signing_secret,
             session_ttl_hours: env::var("PAPERTRAIL_SESSION_TTL_HOURS")
                 .ok()

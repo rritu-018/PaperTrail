@@ -4,7 +4,6 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/fraunces";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/feedback";
-import { CursorGlow } from "@/components/motion/cursor-glow";
 import { RevealObserver } from "@/components/motion/reveal-observer";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -25,7 +24,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f7f4ec",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f4ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a1b26" },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -40,19 +42,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <TooltipProvider>
-          <CursorGlow />
           <RevealObserver />
-          <ThemeToggle className="fixed top-4 right-4 z-50 inline-flex items-center justify-center rounded-full border border-line bg-surface px-3 py-2 text-ink shadow-soft transition hover:bg-surface-muted" />
+          <ThemeToggle className="fixed top-4 right-4 z-50 inline-flex items-center justify-center rounded-full border border-line bg-surface px-3 py-2 text-ink shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface-muted hover:shadow-lift" />
           {children}
           <Toaster
             position="bottom-right"
             toastOptions={{
               style: {
-                background: "#fffdf8",
-                 border: "1px solid #e2dccd",
-                 color: "#1b2a24",
+                background: "var(--surface)",
+                border: "1px solid var(--line)",
+                color: "var(--ink)",
                 borderRadius: "10px",
-                boxShadow: "0 24px 50px -28px rgba(27,42,36,0.35)",
+                boxShadow: "var(--shadow-lift)",
                 fontSize: "13px",
               },
             }}

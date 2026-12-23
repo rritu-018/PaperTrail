@@ -150,11 +150,11 @@ export default function HomePage() {
           <div className="absolute inset-x-0 top-0 h-[520px] hairline-grid opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
           <div
             aria-hidden
-            className="hero-aurora pointer-events-none absolute -left-32 top-[-140px] size-[520px] rounded-full bg-[radial-gradient(circle,rgba(47,97,72,0.18),transparent_65%)] blur-3xl"
+            className="hero-aurora pointer-events-none absolute -left-32 top-[-140px] size-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--glow-a)/0.2),transparent_65%)] blur-3xl"
           />
           <div
             aria-hidden
-            className="hero-aurora pointer-events-none absolute right-[-120px] top-[120px] size-[420px] rounded-full bg-[radial-gradient(circle,rgba(201,154,75,0.2),transparent_65%)] blur-3xl [animation-delay:-8s]"
+            className="hero-aurora pointer-events-none absolute right-[-120px] top-[120px] size-[420px] rounded-full bg-[radial-gradient(circle,rgb(var(--glow-b)/0.22),transparent_65%)] blur-3xl [animation-delay:-8s]"
           />
           <div className="relative mx-auto grid w-full max-w-[1180px] gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.02fr_1.08fr] lg:items-center lg:gap-10 lg:pb-28 lg:pt-20">
             <div className="animate-fade-up">
@@ -216,7 +216,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative border-y border-line bg-[#f7f4ec]/70">
+          <div className="relative border-y border-line bg-paper/70">
             <div className="mx-auto grid w-full max-w-[1180px] grid-cols-2 divide-x divide-line/70 px-5 sm:px-8 lg:grid-cols-4">
               {[
                 ["Storage", "Private, signed access"],
@@ -286,41 +286,41 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="workflow" className="scroll-mt-24 bg-[#efeadd] text-[#394a42]">
+        <section id="workflow" className="scroll-mt-24 bg-paper-deep text-ink-soft">
           <div className="mx-auto w-full max-w-[1180px] px-5 py-20 sm:px-8 lg:py-28">
             <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end" data-reveal>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#c99a4b]">The workflow</p>
-                <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.05] text-[#1b2a24]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">The workflow</p>
+                <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.05] text-ink">
                   From upload to
                   <br />
                   a defensible export.
                 </h2>
               </div>
-              <p className="max-w-lg text-[14px] leading-[1.8] text-[#394a42] lg:justify-self-end">
+              <p className="max-w-lg text-[14px] leading-[1.8] text-ink-soft lg:justify-self-end">
                 Each step has a durable record. Jobs survive restarts, extraction runs keep their
                 provider and attempt number, and a rejected document stays rejected with its reason.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-0 overflow-hidden rounded-xl border border-white/12 lg:grid-cols-5">
+            <div className="mt-12 grid gap-0 overflow-hidden rounded-xl border border-line bg-surface/40 lg:grid-cols-5">
               {workflow.map((item, index) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.step}
                     data-reveal
-                    className={`group reveal-d${index + 1} relative border-b border-white/10 px-5 py-6 transition-colors duration-300 hover:bg-white/[0.04] last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0`}
+                    className={`group reveal-d${index + 1} relative border-b border-line/80 px-5 py-6 transition-colors duration-300 hover:bg-surface/60 last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] tracking-[0.14em] text-[#6c7a72]">{item.step}</span>
-                      <Icon className="size-4 text-[#c99a4b]" />
+                      <span className="font-mono text-[10px] tracking-[0.14em] text-muted">{item.step}</span>
+                      <Icon className="size-4 text-gold" />
                     </div>
-                    <h3 className="mt-7 font-display text-[17px] font-medium leading-snug text-[#1b2a24]">
+                    <h3 className="mt-7 font-display text-[17px] font-medium leading-snug text-ink">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-[11.5px] leading-[1.7] text-[#394a42]">{item.body}</p>
-                    <p className="mt-5 border-t border-white/10 pt-3 text-[9.5px] uppercase tracking-[0.12em] text-[#6c7a72]">
+                    <p className="mt-2.5 text-[11.5px] leading-[1.7] text-ink-soft">{item.body}</p>
+                    <p className="mt-5 border-t border-line/80 pt-3 text-[9.5px] uppercase tracking-[0.12em] text-muted">
                       {item.note}
                     </p>
                   </div>
@@ -337,10 +337,10 @@ export default function HomePage() {
                 <div
                   key={title}
                   data-reveal
-                  className={`reveal-d${index + 1} rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3.5`}
+                  className={`reveal-d${index + 1} rounded-lg border border-line/80 bg-surface/50 px-4 py-3.5`}
                 >
-                  <p className="text-[11.5px] font-medium text-[#1b2a24]">{title}</p>
-                  <p className="mt-1 text-[10.5px] leading-relaxed text-[#394a42]">{body}</p>
+                  <p className="text-[11.5px] font-medium text-ink">{title}</p>
+                  <p className="mt-1 text-[10.5px] leading-relaxed text-ink-soft">{body}</p>
                 </div>
               ))}
             </div>
@@ -379,7 +379,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="limits" className="scroll-mt-24 border-b border-line bg-[#f7f4ec]">
+        <section id="limits" className="scroll-mt-24 border-b border-line bg-paper">
           <div className="mx-auto grid w-full max-w-[1180px] gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-24">
             <div data-reveal>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber">Scope &amp; limits</p>
@@ -418,7 +418,7 @@ export default function HomePage() {
                   ))}
                 </ul>
               </div>
-              <div data-spotlight data-reveal className="spotlight spotlight-shadow reveal-d2 rounded-xl border border-line bg-[#fffdf8] p-5">
+              <div data-spotlight data-reveal className="spotlight spotlight-shadow reveal-d2 rounded-xl border border-line bg-surface p-5">
                 <div className="flex items-center gap-2">
                   <CircleSlash2 className="size-4 text-amber" />
                   <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-ink">Not claimed</h3>
@@ -474,6 +474,6 @@ export default function HomePage() {
 function cnCard(index: number) {
   return [
     "spotlight spotlight-shadow rounded-xl border border-line p-5 transition-transform duration-300 hover:-translate-y-0.5",
-    index % 3 === 0 ? "bg-surface" : index % 3 === 1 ? "bg-[#fbf8f2]" : "bg-surface",
+    index % 3 === 0 ? "bg-surface" : index % 3 === 1 ? "bg-surface-muted" : "bg-surface",
   ].join(" ");
 }

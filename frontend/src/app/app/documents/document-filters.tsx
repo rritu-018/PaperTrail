@@ -90,9 +90,9 @@ function DocumentFiltersPanel({ total }: { total: number }) {
 
   return (
     <div className="rounded-xl border border-line bg-surface p-3 shadow-[0_1px_0_rgba(255,255,255,0.7)_inset]">
-      <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
+      <div className="flex flex-col gap-2.5">
         <form
-          className="flex min-w-0 flex-1 items-center gap-2"
+          className="flex w-full min-w-0 items-center gap-2 sm:max-w-[440px]"
           onSubmit={(event) => {
             event.preventDefault();
             update({ search: search.trim() || null });
@@ -175,7 +175,7 @@ function DocumentFiltersPanel({ total }: { total: number }) {
               type="checkbox"
               checked={searchParams.get("approved_only") === "true"}
               onChange={(event) => update({ approved_only: event.target.checked ? "true" : null })}
-              className="size-3.5 rounded border-line-strong accent-[#2f6148]"
+              className="size-3.5 rounded border-line-strong accent-pine"
             />
             Approved only
           </label>
@@ -184,7 +184,7 @@ function DocumentFiltersPanel({ total }: { total: number }) {
               type="checkbox"
               checked={searchParams.get("has_duplicates") === "true"}
               onChange={(event) => update({ has_duplicates: event.target.checked ? "true" : null })}
-              className="size-3.5 rounded border-line-strong accent-[#2f6148]"
+              className="size-3.5 rounded border-line-strong accent-pine"
             />
             Has duplicates
           </label>

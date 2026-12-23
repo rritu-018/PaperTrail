@@ -396,12 +396,12 @@ export function UploadWorkspace() {
           </ol>
         </div>
 
-        <div className="rounded-xl border border-[#b96a2f]/30 bg-[#f7ecce] p-4">
+        <div className="rounded-xl border border-amber/30 bg-warning-soft p-4">
           <div className="flex items-start gap-2.5">
             <Info className="mt-0.5 size-3.5 shrink-0 text-amber" />
             <div>
-              <p className="text-[11.5px] font-medium text-[#b96a2f]">Deterministic by default</p>
-              <p className="mt-1 text-[10.5px] leading-relaxed text-[#394a42]">
+              <p className="text-[11.5px] font-medium text-amber">Deterministic by default</p>
+              <p className="mt-1 text-[10.5px] leading-relaxed text-ink-soft">
                 If no AI credentials are configured, extraction uses deterministic label matching.
                 Values are labelled heuristic, and confidence is not presented as a probability.
               </p>
