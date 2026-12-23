@@ -150,19 +150,19 @@ export default function HomePage() {
       <main>
         {/* Hero */}
         <section className="grain relative overflow-hidden">
-          <div className="absolute inset-x-0 top-0 h-[520px] hairline-grid opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+          <div className="absolute inset-x-0 top-0 h-130 hairline-grid opacity-60 mask-[linear-gradient(to_bottom,black,transparent)]" />
 
           <div
             aria-hidden="true"
-            className="hero-aurora pointer-events-none absolute -left-32 top-[-140px] size-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--glow-a)/0.2),transparent_65%)] blur-3xl"
+            className="hero-aurora pointer-events-none absolute -left-32 -top-35 size-130 rounded-full bg-[radial-gradient(circle,rgb(var(--glow-a)/0.2),transparent_65%)] blur-3xl"
           />
 
           <div
             aria-hidden="true"
-            className="hero-aurora pointer-events-none absolute right-[-120px] top-[120px] size-[420px] rounded-full bg-[radial-gradient(circle,rgb(var(--glow-b)/0.22),transparent_65%)] blur-3xl [animation-delay:-8s]"
+            className="hero-aurora pointer-events-none absolute -right-30 top-30 size-105 rounded-full bg-[radial-gradient(circle,rgb(var(--glow-b)/0.22),transparent_65%)] blur-3xl [animation-delay:-8s]"
           />
 
-          <div className="relative mx-auto grid w-full max-w-[1180px] gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.02fr_1.08fr] lg:items-center lg:gap-10 lg:pb-28 lg:pt-20">
+          <div className="relative mx-auto grid w-full max-w-295 gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.02fr_1.08fr] lg:items-center lg:gap-10 lg:pb-28 lg:pt-20">
             <div className="animate-fade-up">
               <Badge
                 variant="outline"
@@ -200,7 +200,7 @@ export default function HomePage() {
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-[490px] text-[15.5px] leading-[1.75] text-ink-soft">
+              <p className="mt-7 max-w-122.5 text-[15.5px] leading-[1.75] text-ink-soft">
                 Upload bills, receipts and credit notes. PaperTrail reads the
                 fields, checks the arithmetic, and hands anything uncertain to
                 a person. Corrections are recorded in a history. Approvals are
@@ -245,7 +245,7 @@ export default function HomePage() {
 
           {/* Product highlights */}
           <div className="relative border-y border-line bg-paper/70">
-            <div className="mx-auto grid w-full max-w-[1180px] grid-cols-2 divide-x divide-line/70 px-5 sm:px-8 lg:grid-cols-4">
+            <div className="mx-auto grid w-full max-w-295 grid-cols-2 divide-x divide-line/70 px-5 sm:px-8 lg:grid-cols-4">
               {(
                 [
                   ["Storage", "Private, signed access"],
@@ -273,7 +273,7 @@ export default function HomePage() {
 
         {/* Product */}
         <section id="product" className="scroll-mt-24 border-b border-line">
-          <div className="mx-auto grid w-full max-w-[1180px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20 lg:py-28">
+          <div className="mx-auto grid w-full max-w-295 gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20 lg:py-28">
             <div data-reveal>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber">
                 The product
@@ -340,7 +340,7 @@ export default function HomePage() {
           id="workflow"
           className="scroll-mt-24 bg-paper-deep text-ink-soft"
         >
-          <div className="mx-auto w-full max-w-[1180px] px-5 py-20 sm:px-8 lg:py-28">
+          <div className="mx-auto w-full max-w-295 px-5 py-20 sm:px-8 lg:py-28">
             <div
               className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end"
               data-reveal
@@ -435,7 +435,7 @@ export default function HomePage() {
 
         {/* Features */}
         <section className="border-b border-line">
-          <div className="mx-auto w-full max-w-[1180px] px-5 py-20 sm:px-8 lg:py-28">
+          <div className="mx-auto w-full max-w-295 px-5 py-20 sm:px-8 lg:py-28">
             <div className="max-w-2xl" data-reveal>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber">
                 Built for the awkward parts
@@ -480,7 +480,7 @@ export default function HomePage() {
           id="limits"
           className="scroll-mt-24 border-b border-line bg-paper"
         >
-          <div className="mx-auto grid w-full max-w-[1180px] gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-24">
+          <div className="mx-auto grid w-full max-w-295 gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-24">
             <div data-reveal>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber">
                 Scope &amp; limits
@@ -571,11 +571,11 @@ export default function HomePage() {
 
         {/* Call to action */}
         <section className="relative overflow-hidden">
-          <div className="absolute inset-0 hairline-grid opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
+          <div className="absolute inset-0 hairline-grid opacity-50 mask-[radial-gradient(ellipse_at_center,black,transparent_70%)]" />
 
           <div
             data-reveal
-            className="relative mx-auto flex w-full max-w-[1180px] flex-col items-center px-5 py-20 text-center sm:px-8 lg:py-28"
+            className="relative mx-auto flex w-full max-w-295 flex-col items-center px-5 py-20 text-center sm:px-8 lg:py-28"
           >
             <span className="flex size-11 items-center justify-center rounded-xl border border-line bg-surface text-pine shadow-soft">
               <ShieldCheck className="size-5" />
