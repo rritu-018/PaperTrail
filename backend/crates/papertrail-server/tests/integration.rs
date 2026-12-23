@@ -65,6 +65,8 @@ impl TestApp {
             public_origin: "http://localhost:3000".into(),
             extra_origins: vec![],
             storage_root: storage.path().to_path_buf(),
+            storage_backend: "local".into(),
+            vercel_blob_token: None,
             signing_secret: b"integration-test-secret-at-least-32-bytes".to_vec(),
             session_ttl_hours: 1,
             cookie_secure: false,
