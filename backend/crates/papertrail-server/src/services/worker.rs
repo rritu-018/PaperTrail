@@ -238,7 +238,7 @@ async fn process_document(state: &AppState, job: &JobRow) -> Result<(), ProcessF
     // Move to extracting before touching storage/providers.
     sqlx::query(
         "UPDATE documents SET processing_status = 'extracting', processing_error = NULL, updated_at = now()
-         WHERE id = $1 AND workspace_id = $2 AND processing_status <> 'approved'",
+         WHERE id = $1 AND workspace_id = $2 AND review_status <> 'approved'",
     )
     .bind(document_id)
     .bind(workspace_id)
